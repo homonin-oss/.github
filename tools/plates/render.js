@@ -1,6 +1,7 @@
 // Render the org profile plates headlessly.
 //   node tools/plates/render.js [plate ...] [--preview]
 // HOMONIN_MEDIA: the homonin-landing media folder (engravings, glyphs).
+// HOMONIN_UIPLAN: design/ui-plan, for the anatomy and formats sample data (figdata.js).
 // HOMONIN_FONTS: a folder with the house woff2 files (Cormorant Garamond, Jost, JetBrains Mono).
 // Output: profile/<plate>.gif|png (--preview: one key frame as PNG into tools/plates/out/)
 const path = require('path');
@@ -10,6 +11,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const ROOT = path.resolve(__dirname, '../..');
 const MEDIA = process.env.HOMONIN_MEDIA || path.resolve(ROOT, '../homonin-landing/apps/web/public/media');
 const FONTS = process.env.HOMONIN_FONTS || path.resolve(ROOT, 'fonts');
+const UIPLAN = process.env.HOMONIN_UIPLAN || path.resolve(ROOT, '../design/ui-plan');
 const TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
 (async () => {
@@ -26,6 +28,7 @@ const TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.js': 'text/javascri
       if (p === '/') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><body></body>' });
       const file = p.startsWith('/media/') ? path.join(MEDIA, p.slice(7))
         : p.startsWith('/fonts/') ? path.join(FONTS, p.slice(7))
+        : p.startsWith('/ui/') ? path.join(UIPLAN, p.slice(4))
         : path.join(__dirname, p);
       if (!fs.existsSync(file)) return route.fulfill({ status: 404, body: 'missing ' + file });
       route.fulfill({ contentType: TYPES[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });

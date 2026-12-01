@@ -1,37 +1,22 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-corpus.gif" width="100%" alt="Animated plate: a Vesalius muscle figure inside a turning ring of Latin, CORPVS, SIGNVM, MACHINA. Six sources (scan, signal, slide, paper, note, genome) circle the figure and each in turn sends a finding inward, where it lands as an orange registration mark. An orange read line passes down the body. Beside it: Every finding, placed on one body." />
+  <img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-corpus.gif" width="100%" alt="Animated plate: a Vesalius muscle figure inside a turning ring of Latin, CORPVS, SIGNVM, MACHINA. Six sources (scan, signal, slide, paper, note, genome) circle the figure and each in turn sends a finding inward, where it lands with a ripple and holds as an orange registration mark. The heart glows with each beat of the ECG beside it. Every finding, placed on one body." />
 </div>
 
 <div align="center">
-  <a href="https://homonin.com"><img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-link-site.png" width="32%" alt="homonin.com" /></a>
-  <a href="https://github.com/A12N4V"><img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-link-arnav.png" width="32%" alt="Arnav Sharma, @A12N4V" /></a>
-  <a href="https://github.com/Gmgmissoula"><img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-link-garrett.png" width="32%" alt="Garrett Goulstone, @Gmgmissoula" /></a>
+  <a href="https://homonin.com"><img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-link-site.png" width="24%" alt="homonin.com" /></a>
+  <a href="https://github.com/A12N4V"><img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-link-arnav.png" width="24%" alt="Arnav Sharma, @A12N4V" /></a>
+  <a href="https://github.com/Gmgmissoula"><img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-link-garrett.png" width="24%" alt="Garrett Goulstone, @Gmgmissoula" /></a>
+  <a href="https://github.com/SubsidedLuck"><img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-link-keyan.png" width="24%" alt="Keyan Jazaeri, @SubsidedLuck" /></a>
 </div>
 
-**Homonin** is a workbench for medicine built around **one body**.
-
-Medicine already knows a great deal. It sits in scans, signals, slides, papers and notes that never meet. Homonin gives all of it one shared structure, a body you can open, so a finding lands where it belongs and every structure shows what is known about it. Made for **researchers, clinicians and students**.
-
 <div align="center">
-  <img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-loop.gif" width="100%" alt="Animated plate: a Vesalius brain seen from below, ringed by the words SENSE, MODEL, SHOW, ACT turning slowly. An orange marker runs the ring and the stage it passes lights up in the list beside it. Close the loop." />
+  <img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-problem.gif" width="100%" alt="Animated plate. Medicine knows a great deal. None of it meets. Ten kinds of record (CT and MRI, EEG, ECG, whole slide, papers, single cell, flow, genomics, protein, notes) sit apart in their own boxes, each alive, until orange threads carry every one to a single body and the line reads Until now. Scans, signals, slides, papers and notes live apart; Homonin gives every one of them a place on one body. 8 formats read in depth, 86 sources, 9,077 anatomy terms, 1 body. Made for researchers, clinicians and students." />
 </div>
 
 <table>
   <tr>
-    <td width="50%" align="center">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/anatomy_dark.png">
-        <img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/anatomy.png" width="100%" alt="A male body at the centre of rings of anatomical systems">
-      </picture>
-      <br /><sub>ANATOMY &nbsp;·&nbsp; ONE BODY, EVERY SOURCE KEYED TO IT</sub>
-    </td>
-    <td width="50%" align="center">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/formats_dark.png">
-        <img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/formats.png" width="100%" alt="A brain slice at the centre of rings of EEG, ECG and flow cytometry signals">
-      </picture>
-      <br /><sub>FORMATS &nbsp;·&nbsp; FOUR REAL SAMPLES, ONE BODY</sub>
-    </td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-anatomy.gif" width="100%" alt="A male body inside breathing rings of its anatomical systems, each system in turn running orange through body and ring, with a read line sweeping the ontology ticks" /></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-formats.gif" width="100%" alt="A brain slice read by a passing band, inside running EEG rings, a swept ECG lead and flickering flow cytometry events" /></td>
   </tr>
 </table>
 
