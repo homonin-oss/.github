@@ -10,7 +10,11 @@
 </div>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-problem.gif" width="100%" alt="Animated plate. Medicine knows a great deal. None of it meets. Ten kinds of record (CT and MRI, EEG, ECG, whole slide, papers, single cell, flow, genomics, protein, notes) sit apart in their own boxes, each alive, until orange threads carry every one to a single body and the line reads Until now. Scans, signals, slides, papers and notes live apart; Homonin gives every one of them a place on one body. 8 formats read in depth, 86 sources, 9,077 anatomy terms, 1 body. Made for researchers, clinicians and students." />
+  <img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-abstract.png" width="100%" alt="HOMONIN: Complete Medical Record Integration. Arnav Sharma, Timothy Ibrahim, Keyan Jazaeri, Desmond Hardman, Garrett Goulstone. Abstract: Contemporary medical practice suffers from a fundamental disintegration. The data that constitute a patient&#39;s biological reality are generated, stored, and interpreted in isolated silos. Homonin proposes a unified visualisation and analytics layer over an integrated database of the human proteome, genome, and pharmaceutical catalogue, rendered through high-fidelity anatomical models, and formalises that integration through a cybernetic framework of feedback control." />
+</div>
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-problem.gif" width="100%" alt="Animated plate. Medicine knows a great deal. None of it meets. Ten kinds of record (CT and MRI, EEG, ECG, whole slide, papers, single cell, flow, genomics, protein, notes) sit apart in their own boxes, each alive, until orange threads carry every one to a single body and the line reads Until now. Scans, signals, slides, papers and notes live apart; Homonin gives every one of them a place on one body. Epic, Cerner, Meditech, athenahealth, eClinicalWorks, Allscripts, PACS, UpToDate, Lexicomp, Micromedex, DynaMed, PubMed, Dragon, Pyxis, MDCalc, VisualDx, Doximity, OpenEvidence: every one struck through, and beneath them, Homonin." />
 </div>
 
 <table>

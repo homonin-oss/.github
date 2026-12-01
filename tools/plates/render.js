@@ -12,7 +12,7 @@ const ROOT = path.resolve(__dirname, '../..');
 const MEDIA = process.env.HOMONIN_MEDIA || path.resolve(ROOT, '../homonin-landing/apps/web/public/media');
 const FONTS = process.env.HOMONIN_FONTS || path.resolve(ROOT, 'fonts');
 const UIPLAN = process.env.HOMONIN_UIPLAN || path.resolve(ROOT, '../design/ui-plan');
-const TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
 (async () => {
   const args = process.argv.slice(2);
@@ -23,7 +23,7 @@ const TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.js': 'text/javascri
     const page = await browser.newPage();
     page.on('console', (m) => console.log('[page]', m.text()));
     page.on('pageerror', (e) => console.error('[page error]', e.message));
-    await page.route('http://plates.local/**', (route) => {
+    const serve = (route) => {
       const p = decodeURIComponent(new URL(route.request().url()).pathname);
       if (p === '/') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><body></body>' });
       const file = p.startsWith('/media/') ? path.join(MEDIA, p.slice(7))
@@ -32,13 +32,26 @@ const TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.js': 'text/javascri
         : path.join(__dirname, p);
       if (!fs.existsSync(file)) return route.fulfill({ status: 404, body: 'missing ' + file });
       route.fulfill({ contentType: TYPES[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });
-    });
+    };
+    await page.route('http://plates.local/**', serve);
     await page.goto('http://plates.local/');
     await page.addScriptTag({ url: 'http://plates.local/engine.js' });
     await page.addScriptTag({ url: 'http://plates.local/plates.js' });
     await page.evaluate(() => loadFonts());
-    const names = plates.length ? plates : await page.evaluate(() => Object.keys(PLATES));
+    const names = plates.length ? plates : [...await page.evaluate(() => Object.keys(PLATES)), 'homonin-abstract'];
     for (const name of names) {
+      if (name === 'homonin-abstract') {
+        // the abstract is HTML (a landing label window), so it is a screenshot, not a plate
+        const shot = await browser.newPage({ viewport: { width: 1280, height: 400 }, deviceScaleFactor: 2 });
+        await shot.route('http://plates.local/**', serve);
+        await shot.goto('http://plates.local/abstract.html');
+        await shot.evaluate(() => document.fonts.ready);
+        const out = path.join(preview ? path.join(__dirname, 'out') : path.join(ROOT, 'profile'), 'homonin-abstract.png');
+        await shot.screenshot({ path: out, fullPage: true });
+        console.log(`homonin-abstract -> ${path.relative(ROOT, out)} (${(fs.statSync(out).size / 1024).toFixed(0)} KB)`);
+        await shot.close();
+        continue;
+      }
       const t = Date.now();
       const res = await page.evaluate(async ({ name, preview }) => {
         const r = await PLATES[name]();

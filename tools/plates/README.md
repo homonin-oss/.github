@@ -12,7 +12,7 @@ node tools/plates/verify.js profile/homonin-corpus.gif 0,60
 | Env | Default | What |
 |---|---|---|
 | `HOMONIN_MEDIA` | `../homonin-landing/apps/web/public/media` | engravings |
-| `HOMONIN_FONTS` | `fonts/` | Cormorant Garamond, Jost and JetBrains Mono as woff2 |
+| `HOMONIN_FONTS` | `fonts/` | Cormorant Garamond, Jost and JetBrains Mono as woff2 (the signature uses the macOS Snell Roundhand face) |
 | `HOMONIN_UIPLAN` | `../design/ui-plan` | anatomy and formats sample data (`figdata.js`) |
 | `PLAYWRIGHT_PATH` | `playwright` | Playwright with Chromium |
 
@@ -22,4 +22,5 @@ node tools/plates/verify.js profile/homonin-corpus.gif 0,60
 | II | `homonin-problem.gif` | Membra disiecta: records apart, then one body |
 | III | `homonin-anatomy.gif` | Systems ringed around one body |
 | IV | `homonin-formats.gif` | Four real samples on one specimen |
+| | `homonin-abstract.png` | The abstract, set as a landing label window (`abstract.html`, screenshotted) |
 | | `homonin-link-*.png` | Link buttons |

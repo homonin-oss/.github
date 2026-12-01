@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- The abstract, set as one of the landing's label windows (homonin-landing
+     LabelLayer .lw + LabelBodies paper body). Screenshotted by render.js. -->
+<meta charset="utf-8">
+<style>
+@font-face { font-family: 'JetBrains Mono'; src: url(/fonts/JetBrainsMono.woff2); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500; src: url(/fonts/CormorantGaramond-500-italic.woff2); }
+:root { --fg: #efe7dc; --dim: #a39a8f; --accent: #F05201; --edge: rgba(240, 82, 1, .38); --win: rgba(10, 9, 8, .74); }
+html, body { margin: 0; background: #000; }
+body { width: 1280px; padding: 40px 40px 44px; box-sizing: border-box; font-family: 'JetBrains Mono', monospace; position: relative; }
+.stage { position: relative; display: grid; grid-template-columns: 150px 1fr; align-items: start; }
+.mark { position: relative; height: 100%; }
+.mark svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lbl-line, .lbl-ring { stroke: var(--accent); stroke-width: 1; fill: none; }
+.lbl-code { font: 9px 'JetBrains Mono'; letter-spacing: .14em; fill: var(--accent); }
+.lw { color: var(--fg); background: var(--win); border: 1px solid var(--edge); }
+.lw-head { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 8px 12px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid var(--edge); white-space: nowrap; }
+.lw-tag { flex: 1; color: var(--fg); }
+.lw-body { display: block; padding: 12px; }
+.lw-paper { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; color: #1b1b1b; background: #fbfaf6; padding: 22px 34px 26px 8px; }
+.lw-paper-stamp { writing-mode: vertical-rl; transform: rotate(180deg); font: 10px 'JetBrains Mono'; letter-spacing: .04em; color: #8b8b8b; white-space: nowrap; }
+.lw-paper-page { display: block; font-family: "CMU Serif", "Latin Modern Roman", Georgia, "Times New Roman", serif; }
+.lw-paper-title { display: block; text-align: center; font-size: 25px; font-weight: 700; line-height: 1.18; margin: 2px 0 10px; }
+.lw-paper-auth { display: block; text-align: center; font-size: 14px; line-height: 1.35; color: #444; margin-bottom: 18px; }
+.lw-paper-abs { display: block; text-align: center; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.lw-paper-text { margin: 0 34px; font-size: 14.5px; line-height: 1.5; text-align: justify; hyphens: auto; }
+.lw-paper-kw { margin: 12px 34px 0; font-size: 12.5px; color: #444; }
+.lw-paper-kw b { color: #1b1b1b; }
+</style>
+<div class="stage">
+  <div class="mark">
+    <svg>
+      <circle class="lbl-ring" cx="30" cy="60" r="9" />
+      <circle cx="30" cy="60" r="2.5" fill="#F05201" />
+      <path class="lbl-line" d="M39 60 H96 L120 30 H150" />
+      <text class="lbl-code" x="18" y="88">P.00</text>
+    </svg>
+  </div>
+  <div class="lw">
+    <span class="lw-head"><span>P.00</span><span class="lw-tag">The paper</span><span>●</span></span>
+    <span class="lw-body">
+      <span class="lw-paper">
+        <span class="lw-paper-stamp">homonin.com &nbsp;[med.SY] &nbsp;2026</span>
+        <span class="lw-paper-page">
+          <span class="lw-paper-title">HOMONIN: Complete Medical Record Integration</span>
+          <span class="lw-paper-auth">Arnav Sharma, Timothy Ibrahim, Keyan Jazaeri, Desmond Hardman, Garrett Goulstone</span>
+          <span class="lw-paper-abs">Abstract</span>
+          <p class="lw-paper-text">Contemporary medical practice suffers from a fundamental disintegration. The data that constitute a patient's biological reality, including genomic, proteomic, anatomical, pharmaceutical, and clinical signals, are generated, stored, and interpreted in isolated silos, producing cascade errors, diagnostic inefficiency, inflated costs, and systemic opacity. Homonin proposes a unified visualisation and analytics layer built over an integrated database of the human proteome, genome, and pharmaceutical catalogue, rendered through high-fidelity anatomical models and delivered through modular sub-applications for pharmacy stock management, hospital knowledge networks, raw data consolidation, patient-facing transparency, and medical education. This paper argues that medicine can greatly benefit from integrating its organisational layers, from molecule to organ system to clinical encounter, and formalising this integration through a cybernetic framework in which much of human physiology is reducible to feedback control systems that can be approximated as feedforward models given sufficiently characterised inputs, functions, and outputs. This reduction identifies gaps in current biological models, constrains the search space for simulation, and provides the logical substrate for AI integration across drug discovery, diagnostics, hospital operations, and patient care to decrease multi-network error. This should, in effect, create a more universal system which will benefit patients, physicians, and hospital administrations. The platform's architecture, its integration pathway with established clinical systems (Epic Systems, FHIR-compliant EHRs, and other widely deployed healthcare software), and its implications for the broader medical-industrial landscape are described.</p>
+          <p class="lw-paper-kw"><b>Keywords:</b> cybernetics, systems biology, medical informatics, integrated data visualisation, feedback control, feedforward systems, EHR integration, AI in medicine, drug discovery, patient transparency</p>
+        </span>
+      </span>
+    </span>
+  </div>
+</div>

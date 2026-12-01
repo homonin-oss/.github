@@ -20,6 +20,7 @@ async function loadFonts() {
     const ff = new FontFace(fam, `url(http://plates.local/fonts/${file}.woff2)`, { style, weight: String(weight) });
     document.fonts.add(await ff.load());
   }
+  try { document.fonts.add(await new FontFace('Hand', "local('SnellRoundhand-Bold'), local('Snell Roundhand')").load()); } catch (e) { console.log('no script face'); }
 }
 
 // Poster frame: double rule, orange registration marks, mono header and footer.
@@ -242,16 +243,19 @@ PLATES['homonin-problem'] = async () => {
   text(base, 'a great deal.', 60, 248, `italic 500 66px ${DISPLAY}`, C.INK);
   text(base, 'Scans, signals, slides, papers and notes live apart.', 64, 352, `17px ${UI}`, C.DIM);
   text(base, 'Homonin gives every one of them a place on one body.', 64, 376, `17px ${UI}`, C.DIM);
-  const STATS = [['8', 'FORMATS READ IN DEPTH'], ['86', 'SOURCES, A REASON EACH'], ['9,077', 'ANATOMY TERMS'], ['1', 'BODY']];
-  const sx0 = 64, sw = 138;
-  line(base, sx0, 412, sx0 + sw * 4 - 14, 412, C.LINE);
-  STATS.forEach(([n, l], k) => {
-    const x = sx0 + k * sw;
-    text(base, n, x, 466, `500 46px ${DISPLAY}`, k === 3 ? C.ACC : C.INK);
-    const words = l.split(' '), half = Math.ceil(words.length / 2);
-    text(base, words.slice(0, half).join(' '), x + 2, 486, `9px ${MONO}`, C.MUT, { track: 1.5 });
-    text(base, words.slice(half).join(' '), x + 2, 498, `9px ${MONO}`, C.MUT, { track: 1.5 });
-  });
+  // what a clinician is expected to master, struck through, signed Homonin
+  const TOOLS = ['EPIC', 'CERNER', 'MEDITECH', 'ATHENAHEALTH', 'ECLINICALWORKS', 'ALLSCRIPTS', 'PACS', 'UPTODATE', 'LEXICOMP',
+    'MICROMEDEX', 'DYNAMED', 'PUBMED', 'DRAGON', 'PYXIS', 'MDCALC', 'VISUALDX', 'DOXIMITY', 'OPENEVIDENCE'];
+  line(base, 64, 402, 604, 402, C.LINE);
+  const TF = `10px ${MONO}`, tp = canvas(8, 8).getContext('2d'); tp.font = TF;
+  const tw = (w) => tp.measureText(w).width + w.length * 1.5;
+  const ROWS = []; { let x = 64, row = []; for (const w of TOOLS) { const ww = tw(w); if (x + ww > 604 && row.length) { ROWS.push(row); row = []; x = 64; } row.push([w, x, ww]); x += ww + 16; } ROWS.push(row); }
+  ROWS.forEach((row, r) => row.forEach(([w, x]) => text(base, w, x, 426 + r * 20, TF, C.DIM, { track: 1.5 })));
+  const sig = new Frame(W, H);
+  text(sig, 'H', 66, 522, `60px Hand`, C.ACC);
+  const hp = canvas(8, 8).getContext('2d'); hp.font = '60px Hand';
+  text(sig, 'omonin', 66 + hp.measureText('H').width, 522, `60px Hand`, C.INK);
+  let sigX1 = 66; for (let x = 0; x < W; x++) for (let y = 460; y < 545; y++) if (sig.px[y * W + x]) sigX1 = Math.max(sigX1, x);
   // the body, centre right
   const bx = 990, btop = 92, bh = 400;
   const BOX = [
@@ -276,6 +280,23 @@ PLATES['homonin-problem'] = async () => {
       if (ch !== ' ') text(f, ch, xx + dx + k * 4 * spread, 310 + dy, font2, join > 0.98 ? C.ACC : C.INK);
       xx += probe.measureText(ch).width;
     });
+    // strike every row in one pen run, then sign
+    const pen = t < 0.3 ? 0 : t < 0.5 ? (t - 0.3) / 0.2 : t < 0.82 ? 1 : 1 - (t - 0.82) / 0.18;
+    const total = ROWS.reduce((a, row) => a + (row.at(-1)[1] + row.at(-1)[2] + 6 - 58), 0);
+    let left = pen * total;
+    ROWS.forEach((row, r) => {
+      const x0 = 58, x1 = row.at(-1)[1] + row.at(-1)[2] + 6, len = x1 - x0, y = 423 + r * 20, d = Math.max(0, Math.min(len, left)); left -= len;
+      if (d > 0) { line(f, x0, y, x0 + d, y + (r % 2 ? -1 : 1), C.ACC); line(f, x0, y + 1, x0 + d, y + 1 + (r % 2 ? -1 : 1), C.ACC); }
+    });
+    const write = t < 0.45 ? 0 : t < 0.62 ? ease((t - 0.45) / 0.17) : t < 0.82 ? 1 : 1 - (t - 0.82) / 0.18;
+    if (write > 0) {
+      const rx = 66 + (sigX1 - 66 + 4) * (t < 0.82 ? write : 1);
+      for (let y = 460; y < 545; y++) for (let x = 60; x < Math.min(rx, W); x++) {
+        const c = sig.px[y * W + x]; if (!c) continue;
+        if (t >= 0.82 && write <= bayer(x, y)) continue;
+        f.px[y * W + x] = c;
+      }
+    }
     // body: hot system turns once per loop through five systems
     const hot = SYS[Math.floor(t * SYS.length) % SYS.length];
     bodyFrame(f, A, bx, btop, bh, 2, join > 0.3 ? hot : '', { keep: 0.55 + 0.45 * join });
@@ -307,7 +328,7 @@ PLATES['homonin-problem'] = async () => {
     });
     frames.push(f); delays.push(50);
   }
-  return { frames, delays, preview: 110 };
+  return { frames, delays, preview: 118 };
 };
 
 // ---------------------------------------------------------------------------
