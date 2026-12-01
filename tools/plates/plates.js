@@ -20,7 +20,6 @@ async function loadFonts() {
     const ff = new FontFace(fam, `url(http://plates.local/fonts/${file}.woff2)`, { style, weight: String(weight) });
     document.fonts.add(await ff.load());
   }
-  try { document.fonts.add(await new FontFace('Hand', "local('SnellRoundhand-Bold'), local('Snell Roundhand')").load()); } catch (e) { console.log('no script face'); }
 }
 
 // Poster frame: double rule, orange registration marks, mono header and footer.
@@ -243,19 +242,28 @@ PLATES['homonin-problem'] = async () => {
   text(base, 'a great deal.', 60, 248, `italic 500 66px ${DISPLAY}`, C.INK);
   text(base, 'Scans, signals, slides, papers and notes live apart.', 64, 352, `17px ${UI}`, C.DIM);
   text(base, 'Homonin gives every one of them a place on one body.', 64, 376, `17px ${UI}`, C.DIM);
-  // what a clinician is expected to master, struck through, signed Homonin
-  const TOOLS = ['EPIC', 'CERNER', 'MEDITECH', 'ATHENAHEALTH', 'ECLINICALWORKS', 'ALLSCRIPTS', 'PACS', 'UPTODATE', 'LEXICOMP',
-    'MICROMEDEX', 'DYNAMED', 'PUBMED', 'DRAGON', 'PYXIS', 'MDCALC', 'VISUALDX', 'DOXIMITY', 'OPENEVIDENCE'];
-  line(base, 64, 402, 604, 402, C.LINE);
-  const TF = `10px ${MONO}`, tp = canvas(8, 8).getContext('2d'); tp.font = TF;
-  const tw = (w) => tp.measureText(w).width + w.length * 1.5;
-  const ROWS = []; { let x = 64, row = []; for (const w of TOOLS) { const ww = tw(w); if (x + ww > 604 && row.length) { ROWS.push(row); row = []; x = 64; } row.push([w, x, ww]); x += ww + 16; } ROWS.push(row); }
-  ROWS.forEach((row, r) => row.forEach(([w, x]) => text(base, w, x, 426 + r * 20, TF, C.DIM, { track: 1.5 })));
-  const sig = new Frame(W, H);
-  text(sig, 'H', 66, 522, `60px Hand`, C.ACC);
-  const hp = canvas(8, 8).getContext('2d'); hp.font = '60px Hand';
-  text(sig, 'omonin', 66 + hp.measureText('H').width, 522, `60px Hand`, C.INK);
-  let sigX1 = 66; for (let x = 0; x < W; x++) for (let y = 460; y < 545; y++) if (sig.px[y * W + x]) sigX1 = Math.max(sigX1, x);
+  // what a clinician is expected to master, as their own marks, cancelled, then homonin typed out
+  const TOOLS = ['epic', 'cerner', 'meditech', 'athena', 'ecw', 'allscripts', 'pacs', 'uptodate', 'lexicomp',
+    'micromedex', 'dynamed', 'pubmed', 'dragon', 'pyxis', 'mdcalc', 'visualdx', 'doximity', 'openevidence'];
+  line(base, 64, 398, 604, 398, C.LINE);
+  const BS = 32, IS = 24, PER = 9, STEP = (604 - 64 - BS) / (PER - 1), RY = [410, 452];
+  const marks = await Promise.all(TOOLS.map(async (n, k) => {
+    const img = new Image(); img.src = `http://plates.local/icons/${n}.png`; await img.decode();
+    const cv = canvas(IS, IS), cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, IS, IS);
+    const d = cx.getImageData(0, 0, IS, IS).data, L = new Float32Array(IS * IS);
+    for (let q = 0; q < IS * IS; q++) { const al = d[q * 4 + 3] / 255; L[q] = al * (0.3 * d[q * 4] + 0.59 * d[q * 4 + 1] + 0.11 * d[q * 4 + 2]) / 255 + (1 - al) * 1; }
+    // light ground: ink is what is dark; dark ground: ink is what is light
+    const inv = L[0] + L[IS - 1] + L[IS * (IS - 1)] > 1.5;
+    let lo = 1, hi = 0; for (const v of L) { const u = inv ? 1 - v : v; lo = Math.min(lo, u); hi = Math.max(hi, u); }
+    const v = Float32Array.from(L, (x) => ((inv ? 1 - x : x) - lo) / Math.max(0.01, hi - lo));
+    return { v, x: Math.round(64 + (k % PER) * STEP), y: RY[Math.floor(k / PER)] };
+  }));
+  const drawMarks = (f, dim) => marks.forEach(({ v, x, y }) => {
+    box(f, x, y, BS, BS, dim ? C.FAINT : C.LINE);
+    const o = (BS - IS) / 2;
+    for (let yy = 0; yy < IS; yy++) for (let xx = 0; xx < IS; xx++) if (v[yy * IS + xx] > 0.15 + 0.8 * bayer(xx, yy)) f.set(x + o + xx, y + o + yy, dim ? C.FAINT : C.DIM);
+  });
+  const WORD = 'homonin', WF = `400 46px ${UI}`, wp = canvas(8, 8).getContext('2d'); wp.font = WF;
   // the body, centre right
   const bx = 990, btop = 92, bh = 400;
   const BOX = [
@@ -280,22 +288,24 @@ PLATES['homonin-problem'] = async () => {
       if (ch !== ' ') text(f, ch, xx + dx + k * 4 * spread, 310 + dy, font2, join > 0.98 ? C.ACC : C.INK);
       xx += probe.measureText(ch).width;
     });
-    // strike every row in one pen run, then sign
-    const pen = t < 0.3 ? 0 : t < 0.5 ? (t - 0.3) / 0.2 : t < 0.82 ? 1 : 1 - (t - 0.82) / 0.18;
-    const total = ROWS.reduce((a, row) => a + (row.at(-1)[1] + row.at(-1)[2] + 6 - 58), 0);
-    let left = pen * total;
-    ROWS.forEach((row, r) => {
-      const x0 = 58, x1 = row.at(-1)[1] + row.at(-1)[2] + 6, len = x1 - x0, y = 423 + r * 20, d = Math.max(0, Math.min(len, left)); left -= len;
-      if (d > 0) { line(f, x0, y, x0 + d, y + (r % 2 ? -1 : 1), C.ACC); line(f, x0, y + 1, x0 + d, y + 1 + (r % 2 ? -1 : 1), C.ACC); }
+    // the marks, then one clean line through each row, then homonin typed out with the landing caret
+    const strike = t < 0.3 ? 0 : t < 0.44 ? ease((t - 0.3) / 0.14) : 1;
+    const out = t < 0.82 ? 1 : 1 - ease((t - 0.82) / 0.16);
+    drawMarks(f, strike >= 1 && out > 0.5);
+    const x0 = 56, x1 = 64 + 8 * STEP + BS + 8, len = x1 - x0;
+    RY.forEach((ry, r) => {
+      const d = Math.max(0, Math.min(1, strike * 2 - r)) * len, y = ry + BS / 2;
+      for (let x = x0; x < x0 + d; x++) for (const yy of [y, y + 1]) if (out > bayer(x, yy)) f.set(x, yy, C.ACC);
     });
-    const write = t < 0.45 ? 0 : t < 0.62 ? ease((t - 0.45) / 0.17) : t < 0.82 ? 1 : 1 - (t - 0.82) / 0.18;
-    if (write > 0) {
-      const rx = 66 + (sigX1 - 66 + 4) * (t < 0.82 ? write : 1);
-      for (let y = 460; y < 545; y++) for (let x = 60; x < Math.min(rx, W); x++) {
-        const c = sig.px[y * W + x]; if (!c) continue;
-        if (t >= 0.82 && write <= bayer(x, y)) continue;
-        f.px[y * W + x] = c;
+    const typed = t < 0.47 ? 0 : Math.min(WORD.length, Math.floor((t - 0.47) / 0.15 * (WORD.length + 1)));
+    if (typed > 0 || (t > 0.44 && t < 0.82)) {
+      const s = WORD.slice(0, typed), wx = 62, wy = 530;
+      if (s) {
+        if (out >= 1) text(f, s, wx, wy, WF, C.ACC, { track: -1.6 });
+        else { const g = new Frame(W, H); text(g, s, wx, wy, WF, C.ACC, { track: -1.6 }); for (let y = 490; y < 541; y++) for (let x = 56; x < 420; x++) { const c = g.px[y * W + x]; if (c && out > bayer(x, y)) f.px[y * W + x] = c; } }
       }
+      const cx = wx + wp.measureText(s).width - 1.6 * s.length + 4, blink = typed >= WORD.length ? Math.floor(i / 7) % 2 === 0 : true;
+      if (blink && t < 0.82) f.rect(Math.round(cx), wy - 31, 15, 33, C.ACC);
     }
     // body: hot system turns once per loop through five systems
     const hot = SYS[Math.floor(t * SYS.length) % SYS.length];

@@ -1,25 +1,30 @@
 <!doctype html>
-<!-- The abstract as it stands in the homonin.com hero (homonin-landing title
-     block: .ttl-name, .ttl-abs-k, .ttl-abs, .ttl-join), text and type unchanged.
+<!-- The homonin.com hero abstract, set alone in the plate frame.
+     Type by role, as on the landing: Cormorant display, Newsreader reading.
      Screenshotted by render.js at 2x. -->
 <meta charset="utf-8">
 <style>
-@font-face { font-family: 'Jost'; font-weight: 400; src: url(/fonts/Jost-400-normal.woff2); }
-@font-face { font-family: 'Jost'; font-weight: 500; src: url(/fonts/Jost-500-normal.woff2); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500; src: url(/fonts/CormorantGaramond-500-italic.woff2); }
 @font-face { font-family: 'Newsreader'; font-weight: 400; src: url(/fonts/Newsreader-400-normal.woff2); }
-@font-face { font-family: 'JetBrains Mono'; src: url(/fonts/JetBrainsMono.woff2); }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 400; src: url(/fonts/Newsreader-400-italic.woff2); }
 html, body { margin: 0; background: #000; }
-body { width: 1280px; box-sizing: border-box; padding: 64px 80px 68px; }
-.ttl-hero { color: #e8e2d9; }
-.ttl-name { margin: 0; font: 400 9rem/.86 'Jost', Futura, sans-serif; letter-spacing: -.035em; color: #f97f3a; }
-.ttl-abs-k { margin: 38px 0 10px; font: 500 10px 'JetBrains Mono', monospace; letter-spacing: .32em; text-transform: uppercase; color: #8f8579; }
-.ttl-abs { margin: 0; max-width: 60ch; font: 400 18.5px/1.55 'Newsreader', Georgia, serif; color: #d9d0c4; text-wrap: pretty; }
-.ttl-join { display: inline-flex; gap: 10px; align-items: center; margin-top: 30px; padding: 10px 16px; border: 1px solid rgba(249,127,58,.5); border-radius: 6px; font: 500 13px 'Jost', Futura, sans-serif; letter-spacing: .02em; color: #e8e2d9; text-decoration: none; }
-.ttl-join span { color: #f97f3a; }
+body { width: 1280px; box-sizing: border-box; padding: 12px; }
+.plate { position: relative; border: 1px solid #332d28; padding: 5px; }
+.inner { position: relative; border: 1px solid #24201d; display: grid; grid-template-columns: 330px 1fr; gap: 56px; align-items: start; padding: 64px 84px 70px 72px; }
+.tick { position: absolute; width: 15px; height: 15px; }
+.tick::before, .tick::after { content: ''; position: absolute; background: #f97f3a; }
+.tick::before { left: 7px; top: 0; width: 1px; height: 15px; }
+.tick::after { top: 7px; left: 0; height: 1px; width: 15px; }
+.tl { left: -2px; top: -2px; } .tr { right: -2px; top: -2px; } .bl { left: -2px; bottom: -2px; } .br { right: -2px; bottom: -2px; }
+h2 { margin: -14px 0 0; font: italic 500 92px/.9 'Cormorant Garamond', serif; color: #e8e2d9; letter-spacing: -.01em; }
+h2 i { font-style: inherit; color: #f97f3a; }
+p { margin: 0; font: 400 23px/1.6 'Newsreader', Georgia, serif; color: #d9d0c4; text-wrap: pretty; }
+p em { font-style: italic; color: #f97f3a; }
 </style>
-<div class="ttl-hero">
-  <h1 class="ttl-name">homonin</h1>
-  <p class="ttl-abs-k">Abstract</p>
-  <p class="ttl-abs">Biodigital twins promise one living model of each person. Homonin is building the open-source interface that keeps that promise: every kind of medical data about the human body – scans, signals, genomes, labs, notes – processed in one place and linked visually on a single atlas of the body. Its analytics make that record legible, and open the door to AI on EHR data.</p>
-  <a class="ttl-join" href="https://homonin.com/signup">Join early access <span aria-hidden="true">→</span></a>
+<div class="plate">
+  <div class="inner">
+    <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+    <h2>Abstract<i>.</i></h2>
+    <p>Biodigital twins promise <em>one living model of each person</em>. Homonin is building the open-source interface that keeps that promise: every kind of medical data about the human body (scans, signals, genomes, labs, notes) processed in one place and linked visually on <em>a single atlas of the body</em>. Its analytics make that record legible, and open the door to AI on EHR data.</p>
+  </div>
 </div>

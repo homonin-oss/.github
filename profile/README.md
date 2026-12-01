@@ -10,11 +10,11 @@
 </div>
 
 <div align="center">
-  <a href="https://homonin.com"><img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-abstract.png?v=hero" width="100%" alt="homonin. Abstract: Biodigital twins promise one living model of each person. Homonin is building the open-source interface that keeps that promise: every kind of medical data about the human body, scans, signals, genomes, labs, notes, processed in one place and linked visually on a single atlas of the body. Its analytics make that record legible, and open the door to AI on EHR data." /></a>
+  <a href="https://homonin.com"><img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-abstract.png?v=abs2" width="100%" alt="Abstract. Biodigital twins promise one living model of each person. Homonin is building the open-source interface that keeps that promise: every kind of medical data about the human body (scans, signals, genomes, labs, notes) processed in one place and linked visually on a single atlas of the body. Its analytics make that record legible, and open the door to AI on EHR data." /></a>
 </div>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-problem.gif?v=struck" width="100%" alt="Animated plate. Medicine knows a great deal. None of it meets. Ten kinds of record (CT and MRI, EEG, ECG, whole slide, papers, single cell, flow, genomics, protein, notes) sit apart in their own boxes, each alive, until orange threads carry every one to a single body and the line reads Until now. Scans, signals, slides, papers and notes live apart; Homonin gives every one of them a place on one body. Epic, Cerner, Meditech, athenahealth, eClinicalWorks, Allscripts, PACS, UpToDate, Lexicomp, Micromedex, DynaMed, PubMed, Dragon, Pyxis, MDCalc, VisualDx, Doximity, OpenEvidence: every one struck through, and beneath them, Homonin." />
+  <img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-problem.gif?v=marks" width="100%" alt="Animated plate. Medicine knows a great deal. None of it meets. Ten kinds of record (CT and MRI, EEG, ECG, whole slide, papers, single cell, flow, genomics, protein, notes) sit apart in their own boxes, each alive, until orange threads carry every one to a single body and the line reads Until now. Scans, signals, slides, papers and notes live apart; Homonin gives every one of them a place on one body. The marks of Epic, Cerner, Meditech, athenahealth, eClinicalWorks, Allscripts, Sectra PACS, UpToDate, Lexicomp, Micromedex, DynaMed, PubMed, Dragon, Pyxis, MDCalc, VisualDx, Doximity and OpenEvidence, every one cancelled, and beneath them homonin types itself out." />
 </div>
 
 <table>
