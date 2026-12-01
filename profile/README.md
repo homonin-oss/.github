@@ -14,7 +14,7 @@
 </div>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-problem.gif?v=marks" width="100%" alt="Animated plate. Medicine knows a great deal. None of it meets. Ten kinds of record (CT and MRI, EEG, ECG, whole slide, papers, single cell, flow, genomics, protein, notes) sit apart in their own boxes, each alive, until orange threads carry every one to a single body and the line reads Until now. Scans, signals, slides, papers and notes live apart; Homonin gives every one of them a place on one body. The marks of Epic, Cerner, Meditech, athenahealth, eClinicalWorks, Allscripts, Sectra PACS, UpToDate, Lexicomp, Micromedex, DynaMed, PubMed, Dragon, Pyxis, MDCalc, VisualDx, Doximity and OpenEvidence, every one cancelled, and beneath them homonin types itself out." />
+  <img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-problem.gif?v=fields" width="100%" alt="Animated plate. The software a clinician is expected to master, grouped by what it is for: records (Epic, Cerner, Meditech, athenahealth, eClinicalWorks, Allscripts), imaging and voice (Sectra PACS, Dragon), reference (UpToDate, DynaMed, VisualDx), drugs (Lexicomp, Micromedex, Pyxis), evidence (PubMed, OpenEvidence), scores and peers (MDCalc, Doximity). One orange line cuts through every row, the Homonin mark draws itself and homonin types out beside it, while ten kinds of record are threaded to one body. Scans, signals, slides, papers and notes live apart. Homonin gives every one of them a place on one body." />
 </div>
 
 <table>
