@@ -14,7 +14,7 @@
 </div>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-problem.gif?v=fields" width="100%" alt="Animated plate. The software a clinician is expected to master, grouped by what it is for: records (Epic, Cerner, Meditech, athenahealth, eClinicalWorks, Allscripts), imaging and voice (Sectra PACS, Dragon), reference (UpToDate, DynaMed, VisualDx), drugs (Lexicomp, Micromedex, Pyxis), evidence (PubMed, OpenEvidence), scores and peers (MDCalc, Doximity). One orange line cuts through every row, the Homonin mark draws itself and homonin types out beside it, while ten kinds of record are threaded to one body. Scans, signals, slides, papers and notes live apart. Homonin gives every one of them a place on one body." />
+  <img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-problem.gif?v=caret" width="100%" alt="Animated plate. The software a clinician is expected to master, grouped by what it is for: records (Epic, Cerner, Meditech, athenahealth, eClinicalWorks, Allscripts), imaging and voice (Sectra PACS, Dragon), reference (UpToDate, DynaMed, VisualDx), drugs (Lexicomp, Micromedex, Pyxis), evidence (PubMed, OpenEvidence), scores and peers (MDCalc, Doximity). One orange line cuts through every row, the Homonin mark draws itself and homonin types out beside it, while ten kinds of record are threaded to one body. Scans, signals, slides, papers and notes live apart. Homonin gives every one of them a place on one body." />
 </div>
 
 <table>

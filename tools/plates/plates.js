@@ -310,7 +310,7 @@ PLATES['homonin-problem'] = async () => {
         for (let y = WY - 60; y < WY + 6; y++) for (let x = WX - 4; x < 604; x++) { const c = g.px[y * W + x]; if (c && out > bayer(x, y)) f.px[y * W + x] = c; }
       }
       const cx = WX + wp.measureText(s).width - 2.2 * s.length + 5, blink = typed >= WORD.length ? Math.floor(i / 7) % 2 === 0 : true;
-      if (blink && t < 0.84) f.rect(Math.round(cx), WY - 44, 21, 47, C.ACC);
+      if (blink && t < 0.84) f.rect(Math.round(cx), WY - 44, 12, 47, C.ACC);
     }
     // body: hot system turns once per loop through five systems
     const hot = SYS[Math.floor(t * SYS.length) % SYS.length];
