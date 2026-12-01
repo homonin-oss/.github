@@ -10,7 +10,7 @@
 </div>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-abstract.png" width="100%" alt="HOMONIN: Complete Medical Record Integration. Arnav Sharma, Timothy Ibrahim, Keyan Jazaeri, Desmond Hardman, Garrett Goulstone. Abstract: Contemporary medical practice suffers from a fundamental disintegration. The data that constitute a patient&#39;s biological reality are generated, stored, and interpreted in isolated silos. Homonin proposes a unified visualisation and analytics layer over an integrated database of the human proteome, genome, and pharmaceutical catalogue, rendered through high-fidelity anatomical models, and formalises that integration through a cybernetic framework of feedback control." />
+  <a href="https://homonin.com"><img src="https://raw.githubusercontent.com/homonin-oss/.github/main/profile/homonin-abstract.png" width="100%" alt="homonin. Abstract: Biodigital twins promise one living model of each person. Homonin is building the open-source interface that keeps that promise: every kind of medical data about the human body, scans, signals, genomes, labs, notes, processed in one place and linked visually on a single atlas of the body. Its analytics make that record legible, and open the door to AI on EHR data." /></a>
 </div>
 
 <div align="center">

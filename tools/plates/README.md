@@ -22,5 +22,5 @@ node tools/plates/verify.js profile/homonin-corpus.gif 0,60
 | II | `homonin-problem.gif` | Membra disiecta: records apart, then one body |
 | III | `homonin-anatomy.gif` | Systems ringed around one body |
 | IV | `homonin-formats.gif` | Four real samples on one specimen |
-| | `homonin-abstract.png` | The abstract, set as a landing label window (`abstract.html`, screenshotted) |
+| | `homonin-abstract.png` | The homonin.com hero abstract (`abstract.html`, screenshotted) |
 | | `homonin-link-*.png` | Link buttons |
